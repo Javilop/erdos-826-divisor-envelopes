@@ -1,0 +1,936 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{15334B}
+\definecolor{teal}{HTML}{006862}
+\usepackage[pdfencoding=auto,colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A sharp sieve criterion for divisor bounds at every shift},pdfauthor={Javi Lopez}}
+\newcommand{\repo}{https://github.com/Javilop/erdos-826-divisor-envelopes}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{teal}ERD\H OS\enspace 826\quad / \quad NUMBER THEORY}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Divisor bounds at every shift}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink}Javi Lopez\qquad\href{\repo}{\color{teal}Paper, source and checks on GitHub}}
+\fancyfoot[R]{\footnotesize\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{cor}{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\dif}{\mathbin{\backslash}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Ssieve}{\mathcal S}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\gzero}{\gamma_0}
+\newcommand{\bzero}{B_0}
+\newcommand{\one}{\mathbf{1}}
+\newtheorem{prop}{Proposition}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[1]
+\linespread{1.04}\setlength{\parskip}{2pt plus 1pt}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink} A sharp sieve criterion for divisor bounds\\[4pt] at every shift\par}
+\medskip
+{\large Javi Lopez}\qquad 23 December 2026\\[3pt]
+{\small\href{\repo}{github.com/Javilop/erdos-826-divisor-envelopes}}
+\end{center}
+
+\begin{abstract}
+Let \(\tau\) count positive divisors and fix \(\varepsilon>0\). We construct \(X^{1-o(1)}\) integers \(n\)
+in every sufficiently large dyadic interval \([X,2X]\) for which
+\(\tau(n+h)\ll |h|^{e\log2}\log(2|h|)^{B_0+\varepsilon}\)
+simultaneously for all nonzero shifts with \(n+h>0\), where
+\(B_0=(e\exp(1/e)-1/2)\log 2=2.375425\ldots\).
+We give a convergent-series refinement and prove a converse concerning
+positive probability under a class of nonnegative sieve weights.
+The converse allows exceptional integers.
+We also improve the quantitative count above the critical exponent.
+The argument combines a band sieve with a count of the divisors of an
+initial product of prime factors.
+\end{abstract}
+
+\section{Results}
+
+All logarithms are natural unless a base is displayed. Put
+\[
+  T=\log X,\qquad L=\log T,\qquad a=\exp(1/e),\qquad
+  \gzero=e\log 2,\qquad \bzero=(ea-1/2)\log 2 .
+\]
+For \(g\colon\NN\longrightarrow[1,\infty)\), with \(\NN=\{1,2,\ldots\}\), put
+\[
+  F_g(k)= k^{\gzero}\log(2k)^{\bzero} g(k)^{\gzero},\qquad
+  D(g)=\sum_{j\ge1}\frac{1}{j g(2^j)}.
+\]
+Write \(G(F,C;X)\) for the integers \(n\in[X,2X]\) for which
+\(\tau(n+h)\le C F(|h|)\) whenever \(0\ne h\in\mathbb Z\) and \(n+h\ge1\).
+We call such an \(n\) a centre. Constants in asymptotic bounds may
+depend on the fixed parameters of each statement.
+
+\begin{theorem}\label{th:upper}
+For every nondecreasing \(g\) with \(D(g)<\infty\), there are constants
+\(C,c>0\) such that, for all sufficiently large \(X\),
+\begin{equation}\label{eq:main}
+  |G(F_g,C;X)|\ \ge\ X\exp(-c T/L^2).
+\end{equation}
+\end{theorem}
+
+For example, take \(g(k)=\max(1,\log\log(10k))^{1+\varepsilon}\).
+This gives the power \(\bzero\) of \(\log(2k)\) with any power
+greater than \(\gzero\) of the double logarithm. In particular every
+power \(B>\bzero\) of \(\log(2k)\) suffices on its own.
+
+The question of Erd\H{o}s and Straus \cite{es,ep} concerns the forward
+shifts with \(F(k)=k\). Theorem~\ref{th:upper} is a partial result for
+this question. Tao and Ter\"av\"ainen \cite{tt} treated the number of prime
+factors of consecutive integers. Lau \cite[Corollary 1.2]{lau} proved a
+polynomial divisor bound with an unspecified absolute exponent.
+Choi \cite[(1.1)--(1.2)]{choi} gives a two-sided construction with every
+fixed exponent \(\gamma>\gzero\). The constants there depend on the
+exponent. The construction below works directly at \(\gzero\) with the
+factor in \(F_g\).
+
+There is also a gain in the count away from \(\gzero\). Put
+\(I(z)=z\log z-z+1\).
+
+\begin{theorem}\label{th:super}
+Let \(\gamma>\gzero\), and define \(1<z<e\), \(0<\rho<1\) by
+\[
+   \rho=I(z),\qquad \gamma=z\log 2/\rho.
+\]
+Then for \(F(k)=k^\gamma\) there are \(C,c>0\) depending on \(\gamma\)
+such that for all sufficiently large \(X\),
+\[
+  |G(F,C;X)|\ \ge\
+  X\exp\left(-c\,T^\rho L^{-\rho/(2(z-1))}\right).
+\]
+\end{theorem}
+
+The ratio \(z/I(z)\) decreases from infinity to \(e\) on this interval.
+For comparison, the exponent of \(T\) in the count in \cite{choi} can
+be any fixed number strictly between \(\rho\) and \(1\).
+Theorem~\ref{th:super} uses \(\rho\) itself and saves a power of \(L\).
+
+\subsection*{A converse for sieve weights}
+
+Consider a nonnegative function \(w\) on the integers in \([X,2X]\)
+given by a finite sum of residue classes with real coefficients,
+\begin{equation}\label{eq:mass}
+ w(n)=\sum_\alpha c_\alpha\one_{n\equiv v_\alpha\bmod D_\alpha},
+ \qquad Z=\sum_n w(n)>0,\qquad
+ \sum_\alpha|c_\alpha|\le Z X^{-\eta}.
+\end{equation}
+Here \(D_\alpha\ge1\) and \(\eta>0\) is fixed. The coefficients may have
+either sign. We allow all data to depend on \(X\) unless declared fixed.
+Write \(\pr_w\) for the law \(w/Z\).
+Among primes \(Y=\exp(T^{2/3})<p\le X\) omit any set with bounded sum
+of reciprocals. For the remaining primes define
+\[
+  \BB_p=\{ v_\alpha\bmod p:p\mid D_\alpha,\ c_\alpha\ne0\},\qquad
+  v(k)=\max\left(\{0\}\cup
+  \left\{\frac{\log p}T:-k\bmod p\in\BB_p\right\}\right).
+\]
+Call a family of such representations admissible if, for some fixed \(A\),
+\begin{equation}\label{eq:budget}
+ |\BB_p|\le T^A,\qquad
+ \sum_{1\le k\le\exp(\sqrt L)} v(k)=O(1).
+\end{equation}
+In words, each shift is charged for its largest prime in the
+representation. Repeated occurrences incur a single charge.
+
+\begin{theorem}\label{th:lower}
+If \(g\) is nondecreasing and \(D(g)=\infty\), then for every fixed \(C>0\)
+and every admissible family,
+\[
+ \pr_w\left(\tau(n+k)\le C F_g(k)
+ \ \text{for all }1\le k\le\exp(\sqrt L)\right)=o(1).
+\]
+The same conclusion holds after any fixed number of initial shifts are
+removed. Reversing the shifts and reversing the sign in the definition
+of \(v(k)\) gives the corresponding result for \(n-k\).
+\end{theorem}
+
+The weights used to prove Theorem~\ref{th:upper} are admissible and
+give \(G(F_g,C;X)\) probability bounded below. Thus convergence of
+\(D(g)\) characterizes when a positive probability can be attained by
+these weights, in the sense of existence of an admissible family.
+This distinction matters even at \(g(k)=\max(1,\log\log(10k))\).
+Theorem~\ref{th:lower} leaves room for centres of vanishing probability.
+For comparison, Choi \cite{rare} treats the scarcity of centres under
+ordinary counting measure, in particular for the linear bound.
+
+\subsection*{Outline}
+
+On a progression that absorbs the small primes, we forbid divisibility
+of \(n\pm k\) by primes up to a scale controlled by \(u_k\). An unusually
+large value of \(\tau(k)\) calls for a larger scale. The choices that
+balance the sieve and the divisor tail are proportional to
+\[
+  \frac{\tau(k)^{1/\gzero}}{k\,\log(2k)^a\,g(k)} .
+\]
+We work with the longest initial product of prime factors that remains
+below \(X^{1/4}\). Counting this product in short intervals of the
+logarithm of its divisor count recovers a square root in the tail bound.
+This accounts for the subtraction of \(1/2\) in \(\bzero\).
+For the converse we reverse the allocation calculation. Small prime
+factors supply many shifts demanding a large scale. When the series
+diverges, most of that demand cannot be met under \eqref{eq:budget}.
+We use the remaining primes to produce violations, retaining correlations
+among the small prime factors.
+
+
+\section{A sieve in bands}\label{sec:bands}
+
+We recall two elementary estimates. For \(\alpha>0\), \(D\ge0\) fixed,
+\begin{equation}\label{eq:div}
+ \sum_{k\le H}\tau(k)^\alpha\prod_{p\mid k}(1+D/p)
+ \ll_{\alpha,D} H\log(2H)^{2^\alpha-1}.
+\end{equation}
+Indeed, for the summand \(f\), \(f*\mu\) is nonnegative, where \(\mu\)
+is the M\"obius function. Sum first over divisors and bound the average
+by the Euler product for \(\sum_{d\le H}(f*\mu)(d)/d\). Its local
+factors are \(1+(2^\alpha-1)/p+O_{\alpha,D}(p^{-2})\).
+We use Mertens' estimates \(\sum_{p\le x}1/p=\log\log x+O(1)\),
+\(\sum_{p\le x}(\log p)/p\ll\log x\) for \(x\ge2\) and
+\(\tau(k)\ll_\epsilon k^\epsilon\) for every fixed \(\epsilon>0\).
+
+For each \(X\) choose a cutoff \(w_0\ge L\), \(w_0=o(T)\).
+In this section \(u_k\), \(k\ge1\), are nonnegative, possibly dependent
+on \(X\), bounded by a fixed summable sequence. Put
+\[
+ b_p=\ceil{\log w_0/\log p},\quad
+ Q=\prod_{p\le w_0}p^{b_p},\quad n=Qm\in[X,2X].
+\]
+The bound \(\pi(w_0)\ll w_0/\log w_0\) gives \(\log Q\ll w_0\).
+For \(j\ge j_0\) use the bands and shifts
+\begin{align*}
+ \PP_j&=\{p>w_0:X^{2^{-j-1}}<p\le X^{2^{-j}}\},\\
+ \HH_j&=\{\pm k:k\ge1,\ u_k\ge2^{-j}\},\qquad h_j=|\HH_j|.
+\end{align*}
+We omit bands with \(j>J=\floor{\log_2(T/\log w_0)}\), which are empty.
+Assume
+\begin{equation}\label{eq:size}
+ h_J\le w_0/4,\qquad \sum_{j=j_0}^J h_j\ll w_0 .
+\end{equation}
+We will take \(j_0\) sufficiently large but fixed independently of \(X\).
+
+For \(p\in\PP_j\) forbid \(p\mid n+i\) for \(i\in\HH_j\).
+Let \(r_p\) count distinct forbidden classes of \(m\bmod p\) and put
+\(r_p=0\) outside these bands. Denote the surviving integers \(n\)
+by \(\Ssieve\), and set
+\[
+ P=\prod_p(1-r_p/p),\qquad W(d)=\prod_{p\mid d}(1-r_p/p)^{-1}.
+\]
+In each band \(\sum_{p\in\PP_j}1/p\ll1\) uniformly by Mertens.
+Thus \(P\ge\exp(-O(w_0))\) by \eqref{eq:size}.
+
+\begin{lemma}\label{lem:sieve}
+There is a nonnegative majorant \(U\) of \(\one_\Ssieve\) on the
+progression, extended by zero off it, such that
+\[
+ |\Ssieve|\asymp \sum_n U(n)\asymp XP/Q .
+\]
+It expands as in \eqref{eq:mass} with coefficient sum in absolute
+value at most \(X^{1/10}\) for large \(X\). The upper estimate is valid
+also after omitting any primes and adding at most one forbidden class
+per remaining prime within the bands, using the adjusted product.
+If one prescribes \(m\bmod d\), \(d\le X^{1/4}\), and omits the primes
+dividing \(d\), the adjusted upper estimate is multiplied by \(1/d\).
+\end{lemma}
+
+\begin{proof}
+For each band take \(R_j\) the least even integer at least
+\(D(h_j+j+1)\), with \(D\) a sufficiently large absolute constant.
+By domination by a summable sequence,
+\[
+ \sum_{j\ge j_0}h_j 2^{-j}\le
+ 4\sum_k\min(u_k,2^{-j_0})=o_{j_0\to\infty}(1)
+\]
+uniformly in \(X\). Choose \(j_0\) so large that
+\(\alpha=\sum_{j=j_0}^J R_j2^{-j}<1/25\).
+We prove the same estimates with any of the stated changes of classes.
+
+Let \(I_j\) be the indicator of surviving band \(j\). If \(t_j\)
+primes hit a forbidden class there, put
+\[
+ U_j=\sum_{\ell=0}^{R_j}(-1)^\ell\binom{t_j}{\ell},\qquad
+ \Delta_j=\binom{t_j}{R_j}.
+\]
+Bonferroni gives \(0\le I_j\le U_j\), \(U_j-I_j\le\Delta_j\).
+Hence for \(U=\prod_j U_j\) we have
+\begin{equation}\label{eq:bonf}
+ U-\sum_j\Delta_j\prod_{i\ne j}U_i
+ \ \le\ \prod_j I_j\ \le\ U .
+\end{equation}
+In the model of independent uniform residues at different primes
+let \(P_j=\E I_j\). Then \(P_j\ge\exp(-C(h_j+1))\), since each hit
+probability is at most \(1/2\) and their sum is \(O(h_j+1)\).
+By the factorial moment estimate
+\[
+ \E\Delta_j\le\frac{(C(h_j+1))^{R_j}}{R_j!}\le e^{-j}P_j .
+\]
+Thus both bounding expressions in \eqref{eq:bonf} have expectation
+between \(\tfrac12\prod_j P_j\) and \(2\prod_j P_j\).
+
+In the expansion each squarefree modulus \(b\) is at most \(X^\alpha\)
+and gives at most \(b\) choices of residues per product. The total
+absolute coefficient mass is \(\ll(J+2) X^{2\alpha}\).
+The Chinese remainder theorem replaces each model probability by its
+count with error at most one after multiplying by \(X/Q\), or by
+\(X/(Qd)\) with the extra congruence. Even the latter main term after
+sieving is at least \(X^{3/4-o(1)}\). This proves the estimates.
+In the original majorant every term in \(m\) specifies one class
+of \(n\) modulo \(Qb\).
+\end{proof}
+
+
+\section{An initial product of prime factors}
+
+For \(1\le k\le 3X\) put \(v_k=\min(1,\max(u_k,\log w_0/T))\).
+In this section probabilities are uniform on \(\Ssieve\).
+A sign in \(n\pm k\) is fixed. Write \(N=n\pm k\) and count
+events involving \(\tau(N)\) only when \(N>0\).
+
+\begin{lemma}\label{lem:tail}
+Let \(s>0\) be fixed and \(z=2^s\). There is \(C_s>0\) such that,
+uniformly for the shifts above and \(y>0\),
+\begin{equation}\label{eq:tail}
+ \pr(N>0,\ \tau(N)>y)
+ \ll_s
+ \frac{\tau(k)^s}{y^s}
+ \prod_{p\mid k}(1+C_s/p)\,
+ \frac{v_k^{1-z}}{\sqrt{\log(2/v_k)}} .
+\end{equation}
+The implied constant can also depend on the sieve parameters.
+\end{lemma}
+
+\begin{proof}
+Remove at most the prescribed power of each small prime, putting
+\[
+ V=\prod_{p\le w_0}p^{(\nu_p(N)-b_p)_+}
+    \prod_{p>w_0}p^{\nu_p(N)} .
+\]
+Here \(\nu_p(N)\) denotes the usual valuation. The removed part divides \(k\), since it divides
+\(N\) and \(Q\). Thus \(\tau(N)\le\tau(k)\tau(V)\).
+Every \(d\mid V\) forces one class of \(m\bmod d\). Indeed, for
+\(p\le w_0\) and \(p^t\mid d\) with \(t\ge1\), we must have
+\(p^{b_p}\mid k\) and
+\[
+ (Q/p^{b_p})m\equiv\mp k/p^{b_p}\pmod{p^t}.
+\]
+For \(p>w_0\) the coefficient \(Q\) is invertible.
+
+Call \(p>w_0\) available if the class \(p\mid n\pm k\) is not
+forbidden. For any available \(p\), \(\log p\ge cT v_k\) with \(c>0\)
+fixed. In band \(j\) this follows from \(u_k<2^{-j}\), and above the
+bands it follows from the choice of \(j_0\).
+For \(l\ge1\) set
+\[
+ M_l=\sum_{\substack{p\le X^{1/l}\\p\ \mathrm{available}}}
+       \frac{W(p)}p\ \le\ \log(C/v_k).
+\]
+Indeed \(W(p)-1\ll r_p/p\) and
+\(\sum_{p>w_0}r_p/p^2\ll h_J/w_0\). Thus Mertens gives the displayed
+bound, with the coefficient of \(\log(1/v_k)\) equal to one.
+
+\paragraph{The prefix.}
+Order the prime factors of \(V\) with multiplicity from smallest to
+largest. Let \(b\) be the longest initial product at most \(X^{1/4}\).
+If \(b=V\) set \(l=1\). Otherwise let \(p_*\) be the next prime and
+put \(l=\max(1,\floor{T/\log p_*})\). Then all primes of \(b\) are
+\(\le X^{1/l}\) and
+\begin{equation}\label{eq:prefix}
+ \tau(V/b)\le 2^{2(l+1)},\qquad l\ge8\ \Longrightarrow\ b>X^{1/8}.
+\end{equation}
+The first bound uses \(V\le 5X\), the second uses \(bp_*>X^{1/4}\).
+
+For fixed \(b,l\), every available \(q\le X^{1/(l+1)}\) with
+\(q\nmid b\) must miss \(N\). Otherwise \(q\) would occur in the
+prefix, since \(p_*>X^{1/(l+1)}\) when the prefix is proper.
+Prescribe the class modulo \(b\), omit its prime factors, and
+add this one forbidden class for each such \(q\) in the bands.
+Relative to the original product the extra cost at \(q\) is the
+factor \(1-1/(q-r_q)\le\exp(-W(q)/q)\).
+By Lemma~\ref{lem:sieve} the probability of this particular prefix and
+index is therefore
+\begin{equation}\label{eq:profile}
+ \ll b^{-1}\widetilde W(b)\exp(-M_l),
+ \qquad
+ \widetilde W(b)=W(b)\prod_{p\mid b}\exp(W(p)/p).
+\end{equation}
+The range between \(X^{1/(l+1)}\) and \(X^{1/l}\) costs \(O(1)\)
+in \(M_l\), as do primes above the bands, by Mertens. This calculation
+uses the actual available primes, allowing collisions of forbidden
+classes.
+
+\paragraph{Counting prefixes in a unit interval.}
+Fix \(D>8(2s\log2+2)\). For \(l\le T/(4D)\) put
+\(\theta=Dl/T\). Sum over integers \(b\) supported on the available
+primes and the small primes \(p\le w_0\) dividing \(k\), always
+restricting the primes to \(p\le X^{1/l}\).
+For every real interval \(J'\) of length one we claim
+\begin{equation}\label{eq:anti}
+ \sum_{\log\tau(b)\in J'}
+ \frac{\tau(b)^s\widetilde W(b)}{b^{1-\theta}}
+ \ll_{D,s}
+ \prod_{p\mid k}(1+C_s/p)\,
+ \frac{\exp(zM_l)}{\sqrt{1+M_l}} .
+\end{equation}
+
+To see this, separate out all powers of small primes and every other
+prime occurring with exponent at least two. Their total unrestricted
+weight is at most a constant times the product on the right, since
+\(p^\theta\le e^D\) on this support and the sum over powers of each
+\(p\) of exponent at least two is \(O_s(p^{-3/2})\).
+The remaining squarefree part with \(r\) prime factors has weight at
+most \(\lambda^r/r!\) in total, where
+\[
+ \lambda=z\sum_{\substack{p\le X^{1/l}\\p\ \mathrm{available}}}
+       \frac{\widetilde W(p)}{p^{1-\theta}}
+       =zM_l+O_{D,s}(1).
+\]
+Here \(p^\theta-1\ll_D \theta\log p\), and replacing \(W(p)\) by
+\(\widetilde W(p)\) costs a bounded amount. For fixed separated part
+there are at most two admissible \(r\), since their spacing in
+\(\log\tau(b)\) is \(\log 2\). Stirling's bound
+\(\sup_r\lambda^r/r!\ll e^\lambda/\sqrt{1+\lambda}\) proves
+\eqref{eq:anti}. We allow all primes of the indicated type in this
+upper bound, even if some have already occurred in the separated part.
+
+\paragraph{Summation.}
+If \(\tau(N)>y\), we have
+\(\tau(b)>t=y/(\tau(k)2^{2(l+1)})\).
+Sum \eqref{eq:anti} over the consecutive unit intervals starting at
+\(\log t\), removing the factor \(\tau(b)^s\) at the left endpoint
+of each interval. The resulting geometric series, \eqref{eq:prefix}
+and \eqref{eq:profile} bound the probability at index \(l\) by
+\[
+ \ll_{D,s}
+ t^{-s}\exp\left(-Dl\one_{l\ge8}/8\right)
+ \prod_{p\mid k}(1+C_s/p)\,
+ \frac{\exp((z-1)M_l)}{\sqrt{1+M_l}}.
+\]
+
+The last ratio is bounded by a constant times
+\(v_k^{1-z}/\sqrt{\log(2/v_k)}\). Indeed the ratio is increasing
+outside a fixed bounded interval of \(M_l\), and \(z>1\).
+The choice of \(D\) gives a convergent sum over \(l\).
+
+Finally if \(l>T/(4D)\) then \(b>X^{1/8}\) has all primes at most
+\(e^{4D}\). By Lemma~\ref{lem:sieve} the probability of such a divisor
+\(b\le X^{1/4}\) of \(V\) is
+\[
+ \ll X^{-1/16}\prod_{p\le e^{4D}}(1-p^{-1/2})^{-1}
+\]
+for large \(X\), using \(w_0>e^{4D}\).
+Here we used \(b^{-1}\le X^{-1/16}b^{-1/2}\).
+As \(\tau(V)^s\ll_s X^{1/32}\), the probability contributed to the
+tail is \(\ll_s y^{-s}\tau(k)^s X^{-1/32}\), which is absorbed
+in \eqref{eq:tail}. This proves the lemma.
+\end{proof}
+
+
+\section{Choosing the scales}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper}]
+Take \(s=1/\log2\), so \(2^s=e\), \(2^{s/e}=a\). Choose
+\[
+ u_k=\frac{\tau(k)^{s/e}}{k\log(2k)^a g(k)},\qquad
+ w_0=T/L^2 .
+\]
+On \(2^i\le k<2^{i+1}\), \(i\ge1\), the sum of \(u_k\) is
+\(O(1/(i g(2^i)))\) by \eqref{eq:div}. In particular the sequence
+is summable. We record the stronger estimate
+\begin{equation}\label{eq:h}
+ h_j=o(2^j/j).
+\end{equation}
+First \(g(2^j)/\log j\to\infty\), by restricting the tail of \(D(g)\)
+to \(\sqrt j\le i\le j\) and using monotonicity.
+Write \(H=2^j\). There are at most \(H/j^2\) positive shifts below
+\(H/j^2\). For \(H/j^2\le k\le H\), summing \(Hu_k\) over
+\(O(\log j)\) dyadic intervals gives
+\(O(H\log j/(j g(2^{\floor{j/2}})))=o(H/j)\).
+For \(k>H\), summing \(H^2u_k^2\) using \eqref{eq:div} with
+\(\alpha=2s/e\) gives \(O(Hj^{a^2-1-2a})=o(H/j)\), since \(a<2\).
+This gives \eqref{eq:h} for the two signs.
+As \(2^J\asymp T/L\) and \(J\asymp L\), \eqref{eq:size} follows.
+
+Lemma~\ref{lem:tail} applies with \(y=C F_g(k)\).
+Since \(u_k\ll k^{-1/2}\), we have
+\(v_k^{1-e}/\sqrt{\log(2/v_k)}
+ \ll u_k^{1-e}/\sqrt{\log(2k)}\).
+Indeed the ratio on the left decreases as a function of \(v_k\) near
+zero and is bounded on the rest of \((0,1]\).
+Substitution gives the following bound on the probability for either
+sign,
+\[
+ \ll C^{-s}
+ \frac{\tau(k)^{s/e}\prod_{p\mid k}(1+C_s/p)}
+      {k\log(2k)^a g(k)} .
+\]
+Here \(\gzero s=e\) and \(\bzero s=ea-1/2\).
+By \eqref{eq:div} the sum over \(1\le k\le 3X\) is
+\(O_g(C^{-s})\). For \(k>3X\) the required bound follows directly
+from \(\tau(n+k)\le n+k<2k\), and \(n-k<0\).
+Choose \(C\) so large that at least half the survivors are centres.
+Lemma~\ref{lem:sieve} gives \eqref{eq:main}.
+
+The majorant from that lemma is admissible. Indeed
+\(\sum U\ge |\Ssieve|=X^{1-o(1)}\) and the coefficient bound gives
+\eqref{eq:mass}. For \(p>Y\), any class occurring with \(p\) in
+the modulus comes from a forbidden shift at \(p\), since \(p\nmid Q\).
+All shifts used have magnitude \(O(T^2)\), by \(u_k\ll k^{-1/2}\).
+Thus for \(k\le\exp(\sqrt L)\) a congruence with a shift modulo
+such a \(p\) is equality of shifts. Consequently \(v(k)\le u_k\)
+and \(|\BB_p|\le h_J\). Finally \(\sum U\ll|\Ssieve|\) gives
+positive probability bounded away from zero for the centres.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:super}]
+Take \(s=\log_2 z\), \(b=1/\rho>1\), so that
+\(s\gamma=1+b(z-1)\). Choose \(1<b'<b\) and put
+\[
+ K=T^\rho L^{-\rho/(2(z-1))},\quad w_0=100K,\qquad
+ u_k=\begin{cases}
+  \min\{k^{-b'},(L/T)(K/k)^{b+1}\}& k\le K,\\
+  0&k>K.
+ \end{cases}
+\]
+The summable majorant \(k^{-b'}\) is fixed. Now \(h_J\le2K\).
+Since \(2^J\ll_\gamma T/L\), each \(k\le K\) belongs, per sign, to
+at most \(O_\gamma(1+\log(K/k))\) bands of shifts. Summing gives
+\eqref{eq:size}.
+
+Apply Lemma~\ref{lem:tail} with \(y=C k^\gamma\). For \(k\le K\),
+\(\log(2/v_k)\gg_\gamma\log(2k)\). This follows from
+\(k^{-b'}\ge K^{-b'}\gg L/T\).
+Bounding \(v_k^{1-z}\) by the sum of the two terms from the minimum,
+the \(k^{-b'}\) term contributes \(O_\gamma(C^{-s})\) in all
+by \eqref{eq:div}, since \(s\gamma-b'(z-1)>1\).
+The other term contributes, on \(H\le k<2H\) restricted to \(k\le K\),
+\[
+ \ll_\gamma C^{-s}(T/L)^{z-1}K^{-b(z-1)}
+            (H/K)^{z-1}\log(2H)^{z-3/2}.
+\]
+
+The sum over dyadic \(H\le K\) is \(O_\gamma(C^{-s})\), since
+\[
+  (T/L)^{z-1}K^{-b(z-1)}L^{z-3/2}=1,\qquad \log K\asymp_\gamma L.
+\]
+For \(H\le\sqrt K\) the geometric factor absorbs any fixed power
+of \(L\), which also handles \(z<3/2\).
+For \(K<k\le3X\) we have \(v_k\asymp_\gamma L/T\).
+Summation from \(K\) outwards costs
+\[
+ \ll_\gamma C^{-s}(T/L)^{z-1}L^{-1/2}
+      K^{1-s\gamma}L^{z-1}=O_\gamma(C^{-s})
+\]
+by \eqref{eq:div} and the same identity.
+As before, choose \(C\) large, use the trivial bound for \(k>3X\),
+and apply Lemma~\ref{lem:sieve} with \(w_0=100K\).
+\end{proof}
+
+
+\section{Two tools for the converse}
+
+We now turn to Theorem~\ref{th:lower}. Our first tool counts a prescribed
+number of prime divisors without introducing products of large moduli.
+In this section an incidence is a zero-one variable attached to a prime.
+The reference model has independent incidences of probabilities \(1/p\).
+
+\begin{lemma}\label{lem:exact}
+Fix \(0<\epsilon<1/10\) and \(\xi>0\). There is a sufficiently large
+\(D_\epsilon\) and then a sufficiently small \(\delta>0\) with the
+following property for all large \(R\).
+For any subset of the primes up to \(R^\delta\) form bands
+\[
+ R^{\delta 2^{-j-1}}<p\le R^{\delta 2^{-j}},\qquad
+ d_j=2\ceil{D_\epsilon(j+1)/2},\qquad j\ge0 .
+\]
+Let \(F_r\) indicate exactly \(r\) incidences in total, with at most
+\(d_j\) in each band. There are nonnegative functions \(U_r,\Delta_r\)
+given by multilinear polynomials of absolute coefficient sum at most
+\(R^\xi\) each. They satisfy
+\begin{align*}
+ &U_r-\Delta_r\le F_r\le U_r,\qquad
+  U_r+\Delta_r\le 6^{t}\quad\text{for \(t\) incidences},\\
+ &\E F_r\le\E U_r\le(1+\epsilon)\E F_r,\qquad
+   \E\Delta_r\le\epsilon\E F_r
+\end{align*}
+where the expectations are in the reference model.
+\end{lemma}
+
+\begin{proof}
+Sum over admissible sets of \(r\) prescribed primes. For each such
+set multiply the prescribed incidence monomial by the upper product
+in \eqref{eq:bonf} on the remaining primes, with orders \(d_j\).
+For \(\Delta_r\) use the sum of corrections in that formula.
+This gives the pointwise sandwich since the exact prescriptions
+are disjoint. In each band the probability of no additional hit
+is bounded below by an absolute positive constant by Mertens,
+including when 2 is present. The expected last term relative to
+that probability is at most \(C(C/d_j)^{d_j}\). Taking
+\(D_\epsilon\) large gives the two expectation bounds by independence.
+
+Every monomial is supported on primes of product at most
+\(R^{2\delta\sum_j d_j2^{-j}}\). A fixed support of size \(i\) gives
+at most \((1+i)2^i\) contributions, by choosing the prescription and
+possibly a distinguished nonempty band. Since \((1+i)2^i\le4^i\),
+this is at most the square of the prime product. Choosing \(\delta\)
+small gives the coefficient bound. Summing the sharper count over
+subsets of \(t\) hits gives at most
+\((1+2t/3)3^t\le6^t\), as claimed.
+\end{proof}
+
+We give the second tool for admissible representations
+\eqref{eq:mass}--\eqref{eq:budget}. We consider a single index
+\(1\le k\le\exp(\sqrt L)\), or two distinct such indices.
+Use Lemma~\ref{lem:exact} at each index twice, with
+\(0<\xi<\min(1/4,\eta/10)\).
+The small primes at that index have \(R\le\exp(\sqrt L)\).
+For the large primes take \(R=X\) and use only non-omitted \(p>Y\)
+such that \(-k\bmod p\) is outside \(\BB_p\).
+For both sizes the incidence is \(p\mid n+k\).
+
+\begin{lemma}\label{lem:transfer}
+For every product with one small and one large polynomial
+(\(U_r\) or \(\Delta_r\)) per index, its expectation under \(\pr_w\)
+changes by \(o(T^{-100})\) in absolute value if all the large incidences
+are replaced by independent Bernoulli variables of means \(1/p\),
+independent of \(n\). This estimate is uniform over the allowed choices.
+\end{lemma}
+
+\begin{proof}
+First sample \(n\) with law \(\pr_w\). For each large prime retain
+\(n\bmod p\) if it lies in \(\BB_p\), and otherwise replace it by
+a uniform residue outside \(\BB_p\), independently conditional on \(n\).
+Keep the small incidences as they are.
+
+Consider a monomial fixing some large residues outside \(\BB_p\) and
+any small-prime conditions. Incompatible conditions give zero before
+and after replacement. For compatible conditions the probabilities
+of any two assignments of the specified large residues outside
+their respective \(\BB_p\) differ by at most \(X^{-\eta}\).
+Indeed a term of \eqref{eq:mass} whose modulus shares any of these
+large primes contributes zero. For every other term the two counts
+differ by at most one by the Chinese remainder theorem, including
+the small conditions. The replaced probability is the average over
+these assignments. The bound on coefficients in Lemma~\ref{lem:exact}
+therefore gives error at most \(X^{4\xi-\eta}\) for the stated product.
+
+We next couple the replaced incidences to the independent variables.
+At a prime where replacement took place, one or two distinct residues
+are tested. The difference in marginal probabilities from \(1/p\)
+and the probability of simultaneous independent hits cost at most
+\(O((1+|\BB_p|)/p^2)\) in total variation. At a retained prime the
+cost is \(O(1/p)\). To average this cost take an independent copy
+\(n'\) of \(n\). By two applications of Cauchy's inequality,
+
+\begin{align*}
+ \sum_p\frac{\pr_w(n\bmod p\in\BB_p)}p
+ &\le
+ \left(\sum_p\frac{|\BB_p|}p\right)^{1/2}
+ \left(\sum_p\frac{\pr_w(n\equiv n'\bmod p)}p\right)^{1/2}\\
+ &\ll \left(T^A L\right)^{1/2}
+        \left(T/Y+LX^{-\eta}\right)^{1/2},
+\end{align*}
+where the sums range over the large primes being used. For distinct
+integers there are \(O(T)\) prime divisors of their difference.
+The diagonal has probability at most the maximum atom of \(\pr_w\),
+which is at most \(X^{-\eta}\) by \eqref{eq:mass}.
+The average probability of a disagreement is therefore \(O(Y^{-1/3})\).
+
+The small polynomials are bounded by \(T^{O(1)}\) by their coefficient
+bound. The large ones have fourth moments \(T^{O(1)}\) in both the
+replaced and independent models. Indeed, conditional on \(n\), at
+a given index their inputs are independent across primes, each
+with probability at most \(2/p\), so use \(6^t\) from
+Lemma~\ref{lem:exact} and \(\sum_{p\le X}1/p=O(L)\).
+Cauchy's inequality on the disagreement event now gives the result.
+\end{proof}
+
+
+\section{Proof of the converse}
+
+Fix \(C>0\). Choose \(\xi\) as in Lemma~\ref{lem:transfer} and
+\(\epsilon>0\) arbitrarily small. Choose \(D_\epsilon\) and then
+\(\delta\) from Lemma~\ref{lem:exact}, increasing \(D_\epsilon\)
+before fixing \(\delta\) if necessary for the estimates below.
+Use dyadic blocks \(K\le k<2K\), \(K=2^j\), with
+\[
+  2K\le\exp(\sqrt L),\qquad M=\log K,\qquad G=g(2K)\le M.
+\]
+We can take a collection of these blocks for which
+\begin{equation}\label{eq:S}
+ \min_K M\to\infty,\qquad S=\sum_K \frac1{MG}\to\infty,\qquad
+ S\le\min_K M.
+\end{equation}
+Indeed, shifting the index by one preserves divergence and the
+discarded terms with \(G>M\) have finite sum. For each integer \(j'\)
+start with \(M\ge2j'\) and stop when the sum first exceeds \(j'\).
+Let \(j'\) tend to infinity sufficiently slowly with \(X\).
+
+\paragraph{Small primes.}
+Use all \(p\le K^\delta\) at scale \(R=K\).
+Let \(F_{kr}\) be the actual indicator of exactly \(r\) hits with
+the caps of Lemma~\ref{lem:exact}, and let \(p_{Kr}\) be its
+reference probability. Use \(0\le r\le 10\log M\). Then
+\begin{equation}\label{eq:tilt}
+ \sum_r a^r p_{Kr}\asymp M^{a-1}.
+\end{equation}
+Indeed, tilting each configuration by \(a\) to the power of its number
+of hits has normalizing factor
+\(\prod_{p\le K^\delta}(1+(a-1)/p)\asymp M^{a-1}\).
+
+Under the tilted law the probabilities are \(a/(p+a-1)\).
+The means per band are bounded, so the sum of probabilities
+of exceeding the band caps is below \(1/4\) by factorial moments.
+The total mean is \(a\log M+O_\delta(1)\), so Markov's inequality
+bounds the probability of exceeding \(10\log M\) by \(1/4\) for
+large \(M\). This proves \eqref{eq:tilt}. Also, for each fixed \(n\),
+averaging either of the small polynomials \(U_{kr},\Delta_{kr}\)
+over \(k\) in the block gives its reference expectation up to
+\(O(K^{-1+\xi})\), by the Chinese remainder theorem in \(k\) and
+the coefficient bound.
+
+\paragraph{Available large primes.}
+For a large fixed constant \(A_0\) put
+\[
+ d_{Kr}=\frac{a^r}{K M^a G},\qquad u_{Kr}=A_0d_{Kr}/S .
+\]
+Retain \((k,r)\) if \(v(k)<u_{Kr}\). Consider the non-omitted primes
+\[
+             X^{u_{Kr}}<p\le X^\delta.
+\]
+These exceed \(Y\) since
+\(\log(1/u_{Kr})=M+O(\log M)\) and \(M\le\sqrt L\).
+For a retained pair the tested residue is outside every corresponding
+\(\BB_p\).
+At scale \(R=X\) prescribe exactly
+\begin{equation}\label{eq:hits}
+ h=\floor{e\log(2K)+(ea-1/2)\log\log(4K)+e\log G+\log_2 C-r}+1
+\end{equation}
+large hits with the band caps. Simultaneous success in the two
+prescriptions forces
+\(\tau(n+k)\ge 2^{h+r}> C F_g(k)\)
+by monotonicity of \(g\).
+
+Let \(q_{Kr}\) denote the reference probability of this large-prime
+event, defined even for pairs that are discarded. Uniformly,
+\begin{equation}\label{eq:q}
+              q_{Kr}\asymp d_{Kr}(S/A_0)^{e-1}.
+\end{equation}
+In fact the mean number of large hits is
+\[
+  \mu=M+a\log M+\log G+\log(S/A_0)-r/e+O(1)
+\]
+by Mertens and the bound on omissions. Without caps, the probability of
+exactly \(h\) hits is \((1+o(1))e^{-\mu}\mu^h/h!\).
+To check this, factor out the no-hit probability and sample \(h\)
+primes independently with weights \(1/(p-1)\) normalized to sum to
+one. Their unnormalized sum is \(\mu+O(1/Y)\). Repetitions have
+probability \(O(h^2/(Y\mu))\). Each band's expected number of draws
+is bounded, since \(h/\mu\to e\). The factorial moment bound makes
+the probability of violating any cap below \(1/4\) by choosing
+\(D_\epsilon\) large. Thus imposing the caps retains at least half the
+uncapped probability.
+
+Both \(h-eM\) and \(\mu-M\) are \(O(\log M)\) by \eqref{eq:S}.
+Stirling's formula and expansion at \((eM,M)\) now give
+\[
+ \log q_{Kr}=-M+(e-1)(\mu-M)-(h-eM)-\tfrac12\log M+O(1).
+\]
+The coefficients of \(\log M,\log G,r,\log(S/A_0)\) after substitution
+are respectively \(-a,-1,1/e,e-1\).
+This proves \eqref{eq:q}. Its constants are independent of \(A_0\)
+once \(X\) is sufficiently large in terms of \(A_0\).
+
+\paragraph{Moments.}
+Use the sum over all blocks and levels, before any discards,
+\[
+ \Lambda=\sum_{K,r}K p_{Kr}q_{Kr}
+ \asymp S(S/A_0)^{e-1}\longrightarrow\infty,
+\]
+by \eqref{eq:tilt} and \eqref{eq:q}. Uniformly in \(n\), the small
+polynomials satisfy
+\begin{equation}\label{eq:sums}
+ (1-O(\epsilon))\Lambda\le
+ \sum_{k,r}q_{Kr}U_{kr}\le(1+O(\epsilon))\Lambda,\qquad
+ \sum_{k,r}q_{Kr}\Delta_{kr}\le O(\epsilon)\Lambda.
+\end{equation}
+This follows from Lemma~\ref{lem:exact} and averaging over \(k\)
+as above, since \(K^{-1+\xi}\sum_{r\le10\log M}a^r=o(M^{a-1})\).
+The constants in the \(O(\epsilon)\) terms here and in the remaining
+moment argument are absolute, taking \(X\) large after fixing
+\(\epsilon\).
+
+In the sum \(\sum q_{Kr}F_{kr}\), the loss on discarded pairs is bounded by
+\[
+ \ll (S/A_0)^{e-1}\sum_{(k,r)\ \mathrm{discarded}}d_{Kr}F_{kr}
+ \le (S/A_0)^e\sum_k v(k).
+\]
+Indeed at most one \(r\) can have \(F_{kr}=1\) for any given \(k\).
+This loss is at most \(\epsilon\Lambda\) by choosing \(A_0\) large
+after \(\epsilon,\delta\), by \eqref{eq:budget} and the uniformity
+in \eqref{eq:q}. Thus the sum of \(q_{Kr}U_{kr}\) on retained pairs
+is at least \((1-O(\epsilon))\Lambda\), by the small polynomial
+sandwich and \eqref{eq:sums}.
+
+Let \(N_*\) count retained pairs satisfying both prescriptions.
+For their large polynomials use superscript \(+\). Bound a joint
+indicator below by
+\[
+ U_{kr}U_{kr}^+-\Delta_{kr}U_{kr}^+-U_{kr}\Delta_{kr}^+ .
+\]
+Apply Lemma~\ref{lem:transfer} to these products. In the new model
+the large expectations obey
+\(q_{Kr}\le\E U^+_{kr}\le(1+\epsilon)q_{Kr}\) and
+\(\E\Delta^+_{kr}\le\epsilon q_{Kr}\).
+There are at most \(T^{o(1)}\) pairs, so all transfer errors together
+are \(o(1)\). We obtain
+\[
+ \E_w N_*\ge(1-O(\epsilon))\Lambda .
+\]
+For the second factorial moment we need only distinct indices \(k,k'\)
+because the exact small events at one index are disjoint.
+Use the four upper polynomials, transfer the two large ones and
+enlarge the resulting nonnegative sum to include all pairs. We get
+\[
+ \E_w[N_*(N_*-1)]
+ \le(1+\epsilon)^2\E_w\left(\sum_{k,r} q_{Kr} U_{kr}\right)^2+o(1)
+ \le(1+O(\epsilon))\Lambda^2 .
+\]
+The same upper argument for a single index gives \(\E_w N_*\ll\Lambda\).
+Cauchy's inequality gives \(\limsup\pr_w(N_*=0)\ll\epsilon\).
+Since any success supplies a violating shift and the smallest block
+tends to infinity, letting \(\epsilon\downarrow0\) proves
+Theorem~\ref{th:lower}. The reversed statement follows by testing
+\(n\equiv k\bmod p\) instead throughout. \hfill\(\square\)
+
+
+\section{Examples of admissible weights}
+
+The converse applies to any set with an admissible majorant of
+comparable mass. More precisely, if \(w\ge\one_S\) and \(Z\ll|S|\),
+the uniform probability on \(S\) of each event is bounded by a
+constant times its \(\pr_w\) probability. This applies in particular
+to the survivors in Theorem~\ref{th:upper}.
+
+Here is a sufficient condition for \eqref{eq:budget} that allows
+large moduli on individual terms. Consider real linear combinations of
+\[
+ \one_{n\equiv v\bmod W_0}\prod_i \one_{d_{i,\alpha}\mid n+h_i},
+ \qquad |h_i|,\ W_0\le X^{O(1)} ,
+\]
+where the progression is fixed for each \(X\).
+Let \(P_i\) be the largest prime used at shift \(i\) in any term,
+or 1 if there is none. Assume
+\(\sum_i\log P_i\ll T\). Combine each compatible term into a single
+class. Only \(O(T^{1/3})\) indices can have \(P_i>Y\). Omit the
+large primes dividing \(W_0\) or any nonzero \(h_i-k\) with such
+indices and \(k\le\exp(\sqrt L)\). Their reciprocal sum is \(o(1)\),
+by counting prime divisors of each difference.
+For the remaining primes \(|\BB_p|\ll T^{1/3}\) and
+\(Tv(k)\le\sum_{i:h_i=k}\log P_i\). This proves \eqref{eq:budget}.
+For reverse shifts use \(h_i+k\) and \(h_i=-k\).
+
+In particular consider
+\[
+  w(n)=\one_{W_0\mid n}\prod_{i=1}^{J_*}
+  \left(\sum_{\substack{d\le R_i\\d\mid n+h_i}}\lambda_{i,d}\right)^2
+\]
+with \(|\lambda_{i,d}|\le1\), \(\lambda_{i,1}=1\), supported on
+squarefree integers with primes greater than \(w_*\), where all
+primes of \(W_0\) are at most \(w_*\).
+Suppose \(J_*=o(w_*)\), \(J_*L=o(T)\) and for a fixed \(\sigma>0\),
+\[
+             W_0 D_*\le X^{1-\sigma},\qquad D_*=\prod_i R_i^2 .
+\]
+Then \(\sum\log P_i\le\sum\log R_i\le T/2\), and the absolute
+coefficient sum is at most \(D_*\). For the mass, write \(F_i\)
+for the inner sum and use independent uniform residues at the primes
+above \(w_*\). Expansion and the Chinese remainder theorem give
+\[
+ Z=(X/W_0)\E_{\rm ind}\prod_i F_i^2+O(D_*).
+\]
+The probability that every prime between \(w_*\) (excluded) and
+\(\max_i R_i\) misses all shifts is at least
+\[
+  \prod_{w_*<p\le\max_i R_i}(1-J_*/p)\ge\exp(-O(J_*L)).
+\]
+On this event every \(F_i\) equals one. Thus \(Z\ge(X/W_0)X^{-o(1)}\)
+and \eqref{eq:mass} holds for some fixed \(\eta>0\).
+
+These conditions cover the weights of Lau \cite[Sections 6.1--6.2]{lau}
+and Choi \cite[Section 3]{choi}. In the former, \(J_*\le T^{1/1000}\),
+\(w_*=0.15T\), \(W_0=X^{0.6+o(1)}\) and \(D_*\le X^{0.03}\).
+In the latter, \(J_*\le2T^\alpha\), \(w_*=T^{\rho'}\) for fixed
+\(0<\alpha<\rho'<1\), \(W_0=X^{o(1)}\) and \(D_*\le X^{0.01}\).
+The cutoffs in the inner sums have modulus at most one on nonnegative
+arguments and value one at zero. The elementary mass estimate above
+suffices for both applications.
+
+\newpage
+\section*{Proof and verification scope}
+
+The proofs are given in the text. The
+\href{\repo}{accompanying repository} contains this article, its
+source, finite arithmetic tests and a Lean~4 development. In
+\texttt{Brun.lean}, \texttt{Brun.sieve} gives the pointwise product
+bounds in \eqref{eq:bonf}. The theorems \texttt{Brun.brunBand}
+and \texttt{Brun.brunModel} give finite counting versions of the
+factorial moment and product error bounds, with the input rates
+and budgets explicit. The arithmetic transfer, limiting estimates
+and the three main theorems are written proofs. The tests in
+\texttt{checks/test.py} compare exact-count polynomials to a second
+calculation by generating functions. They check the prime-power
+reduction, the congruence for divisors of \(V\), and the resampling
+comparison on finite examples. These checks illustrate the identities
+used in the proofs.
+
+\paragraph{Acknowledgement.}
+Javi Lopez used OpenAI Codex extensively in the research, proof
+development, checking, programming and writing.
+
+\begin{thebibliography}{9}
+
+\bibitem{es}
+P.~Erd\H{o}s and E.~G.~Straus.
+\href{https://users.renyi.hu/~p_erdos/1974-27.pdf\#page=7}{Problem 4.33.2.II.(2)}.
+\emph{Mathematica Balcanica} \textbf{4} (1974), 203--204.
+
+\bibitem{ep}
+T.~Bloom, editor.
+\href{https://www.erdosproblems.com/826}{Erd\H{o}s problem 826}.
+See also the
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/826.lean}{Formal Conjectures statement}.
+
+\bibitem{tt}
+T.~Tao and J.~Ter\"av\"ainen.
+\emph{Quantitative correlations and some problems on prime factors
+of consecutive integers}. \href{https://arxiv.org/abs/2512.01739}{arXiv:2512.01739}.
+
+\bibitem{lau}
+C.~F.~Lau.
+\emph{On the number of prime factors of consecutive integers}.
+\href{https://arxiv.org/abs/2604.15042v3}{arXiv:2604.15042v3}.
+
+\bibitem{rare}
+K.~Choi.
+\emph{Erd\H{o}s \#647. Small values and the typical scale}.
+\href{https://zenodo.org/records/24650835}{Zenodo 24650835},
+29 November 2026.
+
+\bibitem{choi}
+K.~Choi with ChatGPT.
+\emph{Polynomial divisor envelopes around infinitely many integers}.
+\href{https://zenodo.org/records/24666870}{\mbox{Zenodo 24666870}},
+consolidated preprint of 29 November 2026.
+
+\end{thebibliography}
+\end{document}
