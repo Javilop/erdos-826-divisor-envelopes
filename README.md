@@ -1,6 +1,6 @@
 # A sharp sieve criterion for divisor bounds at every shift
 
-Javi Lopez · 23 December 2026
+Javi Lopez · 23 December 2026 · Prior-work note updated 24 December 2026
 
 [Paper](paper.pdf) · [LaTeX source](paper.tex) · [Finite proof guide](formal/README.md) · [Public checks](https://github.com/Javilop/erdos-826-divisor-envelopes/actions)
 
@@ -24,7 +24,7 @@ At the endpoint the choice of sieve scale depends on the divisor count of the sh
 
 ## Prior work and scope
 
-The historical statement is [Erdős and Straus, problem 4.33.2.II.(2)](https://users.renyi.hu/~p_erdos/1974-27.pdf#page=7). See [Tao and Teräväinen](https://arxiv.org/abs/2512.01739) and [Lau, Corollary 1.2](https://arxiv.org/abs/2604.15042v3). [Choi's consolidated November preprint](https://zenodo.org/records/24666870) gives both directions for every fixed exponent above $e\log 2$, and a count with any power of $T$ strictly between $\rho$ and 1. We reach the endpoint with a logarithmic loss, improve the count for the larger fixed exponents, and give the weighted converse. For the unweighted scarcity question see [Choi's earlier preprint](https://zenodo.org/records/24650835).
+The historical statement is [Erdős and Straus, problem 4.33.2.II.(2)](https://users.renyi.hu/~p_erdos/1974-27.pdf#page=7). See [Tao and Teräväinen](https://arxiv.org/abs/2512.01739) and [Lau, Corollary 1.2](https://arxiv.org/abs/2604.15042v3). [Choi's consolidated November preprint](https://zenodo.org/records/24666870) gives both directions for every fixed exponent above $e\log 2$, and a count with any power of $T$ strictly between $\rho$ and 1. C. M. Hong had already reached the endpoint with a logarithmic loss in [Theorem 8 and Corollary 12](https://hexagonmath.org/pdf/2612.05319v1#page=16) on 21 December 2026. Hong obtains the same scale for the count, including on shorter intervals, with an unspecified power of the logarithm. Our contribution at the endpoint in the dyadic interval is the explicit logarithmic exponent, the series refinement and the weighted converse. We also improve the count above the endpoint. For the unweighted scarcity question see [Choi's earlier preprint](https://zenodo.org/records/24650835).
 
 ## Reproduce the checks
 

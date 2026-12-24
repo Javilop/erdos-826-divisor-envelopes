@@ -37,7 +37,7 @@
 \begin{center}
 {\LARGE\bfseries\color{ink} A sharp sieve criterion for divisor bounds\\[4pt] at every shift\par}
 \medskip
-{\large Javi Lopez}\qquad 23 December 2026\\[3pt]
+{\large Javi Lopez}\qquad 23 December 2026\quad (references revised 24 December)\\[3pt]
 {\small\href{\repo}{github.com/Javilop/erdos-826-divisor-envelopes}}
 \end{center}
 
@@ -92,8 +92,11 @@ factors of consecutive integers. Lau \cite[Corollary 1.2]{lau} proved a
 polynomial divisor bound with an unspecified absolute exponent.
 Choi \cite[(1.1)--(1.2)]{choi} gives a two-sided construction with every
 fixed exponent \(\gamma>\gzero\). The constants there depend on the
-exponent. The construction below works directly at \(\gzero\) with the
-factor in \(F_g\).
+exponent. Hong \cite[Theorem 8 and Corollary 12]{hong} already
+obtained \(\gzero\) with an unspecified logarithmic power and the same
+scale of count, also on shorter intervals. In the dyadic interval
+we specify the logarithmic power and refine the loss by the series
+criterion for \(g\).
 
 There is also a gain in the count away from \(\gzero\). Put
 \(I(z)=z\log z-z+1\).
@@ -931,6 +934,13 @@ K.~Choi with ChatGPT.
 \emph{Polynomial divisor envelopes around infinitely many integers}.
 \href{https://zenodo.org/records/24666870}{\mbox{Zenodo 24666870}},
 consolidated preprint of 29 November 2026.
+
+\bibitem{hong}
+C.~M.~Hong.
+\emph{Sharp block maxima of shifted arithmetic functions.
+Applications to eight Erd\H{o}s problems}.
+\href{https://hexagonmath.org/2612.05319v1}{Hexagon 2612.05319v1},
+21 December 2026.
 
 \end{thebibliography}
 \end{document}
