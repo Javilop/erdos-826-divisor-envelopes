@@ -1,5 +1,7 @@
 # Comparing the counts and checking the weighted converse
 
+**Supplement of 27 December 2026** · [A standalone transfer lemma](#a-standalone-transfer-lemma)
+
 Guide to [Erdős #826, h2bhyp](https://erdosproblemaday.com/submission/h2bhyp) at [948193a8](https://github.com/Javilop/erdos-826-divisor-envelopes/tree/948193a827eccfaab026714fb2b1264edc5f784d). The original linear question remains open in this work.
 
 ## Same shifts, interval and variables
@@ -76,3 +78,124 @@ Only the shifts through $K$ enter Lau's squared product. The fourth powers in $W
 ## Verification scope
 
 [Brun.lean](formal/Brun.lean) covers the finite product and factorial-moment inequalities. [The checks](checks/test.py) give finite illustrations of the capped polynomials, valuation and congruence steps, and resampling. The transfer estimates, parameter limits and final conclusions are written arguments. The source references above identify statements and parameter choices, without assuming independent verification of the full proofs in the cited papers.
+
+## A standalone transfer lemma
+
+This is the step used at [lines 593–658](paper.tex#L593-L658). All logarithms
+are natural. Put $T=\log X$, $L=\log T$ and $Y=\exp(T^{2/3})$. Fix
+$\eta>0$, $A\ge0$ and $0<\xi<\min(1/4,\eta/10)$. We let $X$ tend to
+infinity.
+
+**Law.** On the integers in $[X,2X]$ let
+
+$$
+ w(n)=\sum_\alpha c_\alpha\,\mathbf 1_{n\equiv v_\alpha\bmod D_\alpha}
+ \ \ge 0,\qquad
+ Z=\sum_n w(n)>0,\qquad
+ \sum_\alpha |c_\alpha|\le Z X^{-\eta}.
+$$
+
+The expansion is finite, $D_\alpha$ are positive integers and the
+coefficients can have either sign. Draw $n$ with probabilities $w(n)/Z$.
+For each large prime used below put
+$B_p=\{v_\alpha\bmod p:p\mid D_\alpha,\ c_\alpha\ne0\}$ and assume
+$|B_p|\le T^A$.
+
+**Tests.** Use $s=1$ or $2$ distinct positive shifts $k_i\le\exp(\sqrt L)$.
+At shift $i$ form two polynomials $P_i,Q_i$ of the indicators of
+$p\mid n+k_i$. The following properties suffice.
+
+* The small polynomial $P_i$ uses primes at most $\exp(\sqrt L)$ and
+  has sum of absolute coefficients at most $\exp(\xi\sqrt L)$.
+* The large polynomial $Q_i$ uses any subset of $Y<p\le X$ with
+  $-k_i\bmod p\notin B_p$. Its sum of absolute coefficients is at most
+  $X^\xi$. On each binary input with $t$ hits, $|Q_i|\le6^t$.
+
+**Conclusion.** Replace every large indicator by an independent
+Bernoulli variable of mean $1/p$, independent also of $n$. In particular
+the replacements at two shifts of the same prime are independent.
+Keep the small indicators unchanged. The change in the expectation of
+$\prod_{i=1}^s P_i Q_i$ is bounded in absolute value by
+
+$$
+ X^{4\xi-\eta} + T^{O(1)}Y^{-1/6}=o(T^{-100})
+$$
+
+uniformly over these choices. Neither the shift budget $\sum_k v(k)$
+nor a bound on the reciprocal sum of the omitted primes is used in
+this lemma.
+
+**Proof, first change of law.** Given $n$, at each large prime retain
+its residue if it is in $B_p$. Otherwise draw a residue uniformly
+from the complement. Make the draws independently conditional on $n$.
+Call the resulting indicators the middle model. At a single prime
+they still come from a single residue.
+
+Expand the product. A monomial requests only positive hits. Reduce
+repeated indicators by idempotence. Two distinct requests at one
+large prime are incompatible both in the original and the middle
+model, since the shifts differ by less than that prime. For compatible
+requests, fix the small conditions and vary the specified large
+residues over the complements of their $B_p$. Each summand of $w$
+whose modulus meets a requested large prime contributes zero for
+every assignment. For each other summand, first merge its congruence
+with all small conditions, if consistent. The Chinese remainder
+theorem then gives one progression of the same modulus for every
+assignment, with counts differing by at most one in the interval.
+The normalized masses thus differ by at most $X^{-\eta}$. The middle
+probability is their average, since requesting an allowed residue
+requires starting outside $B_p$ at every requested prime. The absolute
+coefficient sum of the product is at most
+$\exp(s\xi\sqrt L)X^{s\xi}\le X^{4\xi}$. This proves the first term.
+
+**Second change of law.** Independently at each prime, conditional on
+$n$, couple the middle vector maximally to the desired product law.
+The product marginal is constant in $n$. On a redraw, each tested hit
+has probability $1/(p-|B_p|)$ and two cannot coincide. Comparing
+the probabilities of zero, one and two hits gives a mismatch probability
+$O((1+|B_p|)/p^2)$, since $|B_p|<p/2$ for large $X$. On retention,
+all tested indicators vanish and the cost is at most $2/p$.
+
+For an independent copy $n'$ set $c_p=\Pr(n\equiv n'\bmod p)$.
+Cauchy–Schwarz on the residues gives
+$\Pr(n\bmod p\in B_p)\le\sqrt{|B_p|c_p}$. Applying it again over
+the used primes gives
+
+$$
+ \sum_p\frac{\Pr(n\bmod p\in B_p)}p
+ \le \left(\sum_p\frac{|B_p|}p\right)^{1/2}
+      \left(\sum_p\frac{c_p}p\right)^{1/2}
+ \ll (T^A L)^{1/2}(T/Y+L X^{-\eta})^{1/2}.
+$$
+
+Indeed $n\ne n'$ gives $O(T)$ possible prime divisors of the
+difference, each larger than $Y$ among those tested. The diagonal has
+probability at most the largest atom, at most $X^{-\eta}$.
+Use $\sum_{p\le X}1/p=O(L)$. The redraw cost sums to
+$O((1+T^A)/Y)$ by summing over integers. A union bound now gives
+probability $O(Y^{-1/3})$ for any mismatch.
+
+In either model after the first change, conditional on $n$, at each
+fixed shift the large hits are independent across primes and each has
+probability at most $2/p$. Thus
+
+$$
+ \mathbb E(|Q_i|^4\mid n)
+ \le\prod_{p\le X}\left(1+2(6^4-1)/p\right)=T^{O(1)} .
+$$
+
+Since $s\le2$, Cauchy–Schwarz bounds the second moment of the product
+of the large polynomials by $T^{O(1)}$ without requiring independence
+between shifts. Each small polynomial is bounded by $T^{O(1)}$.
+Applying Cauchy–Schwarz on the mismatch event proves the second term.
+Finally $4\xi-\eta<0$, and $Y$ dominates every power of $T$.
+
+**Application.** The law and bad sets are those of
+[lines 124–147](paper.tex#L124-L147). The
+[capped polynomials](paper.tex#L549-L591) supply exactly the two norm
+bounds above for either $U_r$ or $\Delta_r$, at the small scale
+$R\le\exp(\sqrt L)$ and the large scale $R=X$.
+[Lines 704–716](paper.tex#L704-L716) explain why each retained test
+avoids $B_p$. No estimate on the final second-moment sum in Theorem 3
+is assumed here. This is a written author-side derivation prepared by
+OpenAI Codex for Javi Lopez.
